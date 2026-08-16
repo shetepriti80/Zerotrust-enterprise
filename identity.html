@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Identity Verification | ZeroTrust Enterprise Security Platform</title>
+<meta name="description" content="Simulate identity verification, MFA, role validation and device posture checks under a Zero Trust access model.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.svg" alt="" class="brand-mark">
+      <span class="brand-text">
+        <span class="brand-title">ZERO TRUST</span>
+        <span class="brand-sub">Enterprise Security Platform</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="identity.html" class="active">IDENTITY</a></li>
+        <li><a href="architecture.html">ARCHITECTURE</a></li>
+        <li><a href="threats.html">THREATS</a></li>
+        <li><a href="results.html">RESULTS</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Step 1 of the assessment</div>
+      <h1 class="page-title">IDENTITY <span class="accent">VERIFICATION</span></h1>
+      <p class="page-subtitle">"Verify every user, device and access request."</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div id="sessionBanner" class="card" style="display:none; margin-bottom:28px; border-color: var(--success);"></div>
+
+      <div class="grid grid-8020">
+        <div>
+          <div class="demo-box">
+            <h4>DEMO CREDENTIALS &mdash; USE THESE TO TEST THE FLOW</h4>
+            <div class="demo-grid">
+              <div class="demo-cred">
+                <b>Administrator account</b><br>
+                Username: <code>admin</code><br>
+                Password: <code>ZeroTrust@123</code><br>
+                Role: <code>Administrator</code><br>
+                MFA Code: <code>246810</code>
+              </div>
+              <div class="demo-cred">
+                <b>Security Analyst account</b><br>
+                Username: <code>analyst</code><br>
+                Password: <code>Analyst@123</code><br>
+                Role: <code>Security Analyst</code><br>
+                MFA Code: <code>135790</code>
+              </div>
+            </div>
+            <p class="field-hint" style="margin-top:12px;">
+              Additional least-privilege test accounts: <code>employee</code> / <code>Employee@123</code> / MFA <code>111222</code>
+              &nbsp;and&nbsp; <code>guest</code> / <code>Guest@123</code> / MFA <code>000000</code>.
+              Enter any MFA code incorrectly, or pick a mismatched role, to see Zero Trust deny access.
+            </p>
+          </div>
+
+          <form class="form-panel" id="verifyForm" novalidate>
+            <div class="field">
+              <label for="username">Username</label>
+              <input type="text" id="username" name="username" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="role">Role</label>
+              <select id="role" name="role" required>
+                <option value="">Select the role to authenticate as&hellip;</option>
+                <option value="Administrator">Administrator</option>
+                <option value="Security Analyst">Security Analyst</option>
+                <option value="Employee">Employee</option>
+                <option value="Guest">Guest</option>
+              </select>
+              <p class="field-hint">Access is denied if this does not match the account's actual role.</p>
+            </div>
+            <div class="field">
+              <label for="mfa">MFA Code</label>
+              <input type="text" id="mfa" name="mfa" inputmode="numeric" autocomplete="off" required>
+              <p class="field-hint">A one-time 6-digit code, as sent to the user's registered authenticator.</p>
+            </div>
+            <div class="field">
+              <label for="device">Device Status (simulated posture check)</label>
+              <select id="device" name="device" required>
+                <option value="trusted">Trusted / Managed Device</option>
+                <option value="untrusted">Unmanaged / Unrecognized Device</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">RUN VERIFICATION</button>
+              <button type="button" class="btn" id="resetBtn">RESET</button>
+            </div>
+          </form>
+        </div>
+
+        <div>
+          <div class="steps-panel">
+            <h3 style="font-size:13px; letter-spacing:1.5px; color:var(--muted); margin-bottom:14px;">VERIFICATION PROGRESS</h3>
+            <div class="step-row"><span class="step-name">IDENTITY</span><span class="step-status pending" id="step-identity">PENDING</span></div>
+            <div class="step-row"><span class="step-name">PASSWORD</span><span class="step-status pending" id="step-password">PENDING</span></div>
+            <div class="step-row"><span class="step-name">MFA</span><span class="step-status pending" id="step-mfa">PENDING</span></div>
+            <div class="step-row"><span class="step-name">ROLE</span><span class="step-status pending" id="step-role">PENDING</span></div>
+            <div class="step-row"><span class="step-name">DEVICE</span><span class="step-status pending" id="step-device">PENDING</span></div>
+            <div class="step-row"><span class="step-name">ACCESS</span><span class="step-status pending" id="step-access">PENDING</span></div>
+
+            <div class="decision-banner" id="decisionBanner"></div>
+            <p class="zt-quote">"Access is granted only after continuous verification."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">ZeroTrust Enterprise Security Platform</div>
+      <div class="footer-role">Academic Minor Project &ndash; Zero Trust Architecture for Enterprise Security</div>
+      <div class="footer-dev">Developer: <strong>Priti Shete</strong></div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/shetepriti80?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:shetepriti80@gmail.com">EMAIL</a>
+      <a href="https://x.com/ShetePriti80" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-note">This platform is a browser-based educational simulation built for an academic minor project. It does not represent a production enterprise identity or security system.</p>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/identity.js"></script>
+</body>
+</html>

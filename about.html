@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About the Project | ZeroTrust Enterprise Security Platform</title>
+<meta name="description" content="About the ZeroTrust Enterprise Security Platform academic minor project — objectives, technologies, principles, workflow and limitations.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.svg" alt="" class="brand-mark">
+      <span class="brand-text">
+        <span class="brand-title">ZERO TRUST</span>
+        <span class="brand-sub">Enterprise Security Platform</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="identity.html">IDENTITY</a></li>
+        <li><a href="architecture.html">ARCHITECTURE</a></li>
+        <li><a href="threats.html">THREATS</a></li>
+        <li><a href="results.html">RESULTS</a></li>
+        <li><a href="about.html" class="active">ABOUT</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Academic Minor Project</div>
+      <h1 class="page-title">ABOUT THE <span class="accent">PROJECT</span></h1>
+      <p class="lede">
+        <strong>Project:</strong> Zero Trust Architecture for Enterprise Security<br>
+        <strong>Purpose:</strong> To demonstrate the implementation of Zero Trust security principles
+        in an enterprise environment through an interactive, browser-based simulation.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div class="about-block">
+        <h2>Project Objectives</h2>
+        <ul class="about-list">
+          <li>Explain and demonstrate the Zero Trust principle: "Never Trust, Always Verify".</li>
+          <li>Demonstrate identity verification and multi-factor authentication (MFA).</li>
+          <li>Demonstrate role-based access control (RBAC) and least privilege.</li>
+          <li>Demonstrate device and network security verification.</li>
+          <li>Demonstrate micro-segmentation and encryption concepts.</li>
+          <li>Simulate insider and external threats against the policy engine.</li>
+          <li>Test access-control policies interactively.</li>
+          <li>Display security assessment results and recommendations.</li>
+        </ul>
+      </div>
+
+      <div class="about-block">
+        <h2>Technologies Used</h2>
+        <div class="tag-row">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript (Vanilla)</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+        <p class="text-muted mt-md" style="font-size:13.5px;">
+          The entire platform runs in the browser — there is no backend, no database, and no API key.
+          Session state is held in <code>sessionStorage</code> for the current browser tab only.
+        </p>
+      </div>
+
+      <div class="about-block">
+        <h2>Zero Trust Principles Demonstrated</h2>
+        <ul class="about-list">
+          <li>Never trust, always verify — every request is evaluated, regardless of origin.</li>
+          <li>Assume breach — the design assumes an attacker may already be inside the perimeter.</li>
+          <li>Verify explicitly — identity, device and context are checked on every request.</li>
+          <li>Least privilege access — roles receive only the access they need.</li>
+          <li>Micro-segmentation — resources are isolated to contain any single breach.</li>
+        </ul>
+      </div>
+
+      <div class="about-block">
+        <h2>Project Workflow</h2>
+        <ul class="about-list">
+          <li>The Identity page authenticates a user through identity, password, MFA, role and device checks.</li>
+          <li>The Architecture page visualizes the request flow and lets you simulate a policy decision.</li>
+          <li>The Threats page simulates common enterprise attack scenarios against those same controls.</li>
+          <li>The Results page compiles a live Zero Trust score from whatever you tested in this session.</li>
+        </ul>
+      </div>
+
+      <div class="about-block">
+        <h2>Limitations</h2>
+        <ul class="about-list">
+          <li>This is a browser-based simulation and does not represent a production enterprise IAM system.</li>
+          <li>All credentials, sessions and results exist only in the browser and are not sent anywhere.</li>
+          <li>Cryptographic operations, real device attestation and network telemetry are simulated, not implemented.</li>
+          <li>Data resets when the browser tab is closed, by design, since there is no backend or database.</li>
+        </ul>
+      </div>
+
+      <div class="about-block">
+        <h2>Future Scope</h2>
+        <ul class="about-list">
+          <li>Integrate a real identity provider (OAuth2 / OpenID Connect) for authentic MFA flows.</li>
+          <li>Connect a policy engine such as OPA for genuine attribute-based access control.</li>
+          <li>Add real device attestation and endpoint telemetry.</li>
+          <li>Introduce persistent, server-side audit logging for compliance reporting.</li>
+        </ul>
+      </div>
+
+      <div class="about-block">
+        <h2>Developer</h2>
+        <p class="text-muted">Priti Shete</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">ZeroTrust Enterprise Security Platform</div>
+      <div class="footer-role">Academic Minor Project &ndash; Zero Trust Architecture for Enterprise Security</div>
+      <div class="footer-dev">Developer: <strong>Priti Shete</strong></div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/shetepriti80?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:shetepriti80@gmail.com">EMAIL</a>
+      <a href="https://x.com/ShetePriti80" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-note">This platform is a browser-based educational simulation built for an academic minor project. It does not represent a production enterprise identity or security system.</p>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+</body>
+</html>

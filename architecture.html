@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero Trust Architecture | ZeroTrust Enterprise Security Platform</title>
+<meta name="description" content="How Zero Trust Architecture evaluates every access request: identity, MFA, device posture, policy engine, micro-segmentation and encryption.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.svg" alt="" class="brand-mark">
+      <span class="brand-text">
+        <span class="brand-title">ZERO TRUST</span>
+        <span class="brand-sub">Enterprise Security Platform</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="identity.html">IDENTITY</a></li>
+        <li><a href="architecture.html" class="active">ARCHITECTURE</a></li>
+        <li><a href="threats.html">THREATS</a></li>
+        <li><a href="results.html">RESULTS</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">The model behind the platform</div>
+      <h1 class="page-title">ZERO TRUST <span class="accent">ARCHITECTURE</span></h1>
+      <p class="page-subtitle">Never Trust, Always Verify.</p>
+      <p class="lede">
+        Traditional security models trust anything inside the network perimeter by default.
+        Zero Trust removes that assumption entirely: every user, device and request is
+        verified continuously, regardless of where it originates, before access to any
+        resource is granted.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="flow-title">
+    <div class="container">
+      <h2 id="flow-title" class="section-title">Request Evaluation Flow</h2>
+      <p class="section-desc">Every single access request passes through this full chain — nothing is fast-tracked, and nothing is trusted by default.</p>
+      <div class="flow">
+        <div class="flow-node">USER</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node">IDENTITY VERIFICATION</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node">MFA</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node">DEVICE POSTURE</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node hl">POLICY ENGINE</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node">MICRO-SEGMENTATION</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node">ENCRYPTED RESOURCE</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node hl">ACCESS DECISION</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="principles-title">
+    <div class="container">
+      <h2 id="principles-title" class="section-title">Architecture Components</h2>
+      <p class="section-desc">Eight controls work together to remove implicit trust from every layer of the enterprise.</p>
+      <div class="grid grid-4 principle-grid">
+        <div class="card">
+          <span class="principle-num">01</span>
+          <h3>IDENTITY VERIFICATION</h3>
+          <p>Confirms a user is who they claim to be before any session begins.</p>
+        </div>
+        <div class="card">
+          <span class="principle-num">02</span>
+          <h3>MULTI-FACTOR AUTHENTICATION</h3>
+          <p>A second, independent factor is required, so a stolen password alone is not enough.</p>
+        </div>
+        <div class="card">
+          <span class="principle-num">03</span>
+          <h3>ROLE-BASED ACCESS CONTROL</h3>
+          <p>Permissions are tied to a role, not a person, and scoped to what that role needs.</p>
+        </div>
+        <div class="card">
+          <span class="principle-num">04</span>
+          <h3>DEVICE VERIFICATION</h3>
+          <p>The requesting device's posture is checked before it is allowed onto any resource.</p>
+        </div>
+        <div class="card">
+          <span class="principle-num">05</span>
+          <h3>MICRO-SEGMENTATION</h3>
+          <p>The network is broken into small zones, so a breach in one cannot spread to another.</p>
+        </div>
+        <div class="card">
+          <span class="principle-num">06</span>
+          <h3>ENCRYPTION</h3>
+          <p>Data is encrypted in transit and at rest, so intercepted traffic reveals nothing.</p>
+        </div>
+        <div class="card">
+          <span class="principle-num">07</span>
+          <h3>CONTINUOUS MONITORING</h3>
+          <p>Sessions are re-evaluated throughout their lifetime, not just at login.</p>
+        </div>
+        <div class="card">
+          <span class="principle-num">08</span>
+          <h3>LEAST PRIVILEGE</h3>
+          <p>Every identity gets the minimum access required, for the minimum time required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sim-title">
+    <div class="container">
+      <h2 id="sim-title" class="section-title">Simulate Access Request</h2>
+      <p class="section-desc">Choose a role, resource, device status and network status, then evaluate the request against the policy engine.</p>
+
+      <div class="sim-panel">
+        <form id="simForm">
+          <div class="grid grid-4">
+            <div class="field">
+              <label for="simRole">User Role</label>
+              <select id="simRole">
+                <option value="Administrator">Administrator</option>
+                <option value="Security Analyst">Security Analyst</option>
+                <option value="Employee">Employee</option>
+                <option value="Guest">Guest</option>
+                <option value="Unknown">Unknown User</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="simResource">Resource</label>
+              <select id="simResource">
+                <option value="Admin Console">Admin Console</option>
+                <option value="Security Dashboard">Security Dashboard</option>
+                <option value="Internal File Share">Internal File Share</option>
+                <option value="Public Knowledge Base">Public Knowledge Base</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="simDevice">Device Status</label>
+              <select id="simDevice">
+                <option value="Trusted">Trusted Device</option>
+                <option value="Untrusted">Untrusted Device</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="simNetwork">Network Status</label>
+              <select id="simNetwork">
+                <option value="Secure">Secure Network</option>
+                <option value="Suspicious">Suspicious Network</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">EVALUATE REQUEST</button>
+          </div>
+        </form>
+
+        <div class="sim-result" id="simResult">
+          <div class="verdict" id="simVerdict"></div>
+          <div class="reason" id="simReason"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">ZeroTrust Enterprise Security Platform</div>
+      <div class="footer-role">Academic Minor Project &ndash; Zero Trust Architecture for Enterprise Security</div>
+      <div class="footer-dev">Developer: <strong>Priti Shete</strong></div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/shetepriti80?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:shetepriti80@gmail.com">EMAIL</a>
+      <a href="https://x.com/ShetePriti80" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-note">This platform is a browser-based educational simulation built for an academic minor project. It does not represent a production enterprise identity or security system.</p>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/architecture.js"></script>
+</body>
+</html>

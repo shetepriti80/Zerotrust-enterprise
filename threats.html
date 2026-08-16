@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threat Simulation | ZeroTrust Enterprise Security Platform</title>
+<meta name="description" content="Simulate external attackers, compromised accounts, insider threats, untrusted devices and privilege escalation against a Zero Trust policy engine.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.svg" alt="" class="brand-mark">
+      <span class="brand-text">
+        <span class="brand-title">ZERO TRUST</span>
+        <span class="brand-sub">Enterprise Security Platform</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="identity.html">IDENTITY</a></li>
+        <li><a href="architecture.html">ARCHITECTURE</a></li>
+        <li><a href="threats.html" class="active">THREATS</a></li>
+        <li><a href="results.html">RESULTS</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Test the policy engine under attack</div>
+      <h1 class="page-title">THREAT <span class="accent">SIMULATION</span></h1>
+      <p class="page-subtitle">Select a threat scenario, then simulate the attack against Zero Trust controls.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="threats-title">
+    <div class="container">
+      <h2 id="threats-title" class="section-title">Threat Categories</h2>
+      <p class="section-desc">Choose a scenario to see its attack vector and how the platform is designed to respond.</p>
+      <div class="grid grid-3" id="threatGrid"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sim-title">
+    <div class="container">
+      <h2 id="sim-title" class="section-title">Attack Simulation</h2>
+      <div class="sim-panel">
+        <div id="selectedThreatInfo" class="text-muted" style="font-family: var(--font-mono); font-size: 13px; margin-bottom: 16px;">
+          Select a threat category above to begin.
+        </div>
+
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span></span><span></span><span></span>
+            <span class="terminal-title">threat-simulation.log</span>
+          </div>
+          <div class="terminal-body" id="threatTerminalBody" aria-live="polite">
+            <div class="terminal-line">Awaiting simulation input&hellip;</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-danger" id="simulateBtn" disabled>SIMULATE ATTACK</button>
+        </div>
+
+        <div class="attack-outcome" id="attackOutcome">
+          <div class="headline" id="outcomeHeadline">THREAT DETECTED — ACCESS BLOCKED</div>
+          <div class="sub" id="outcomeSub"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">ZeroTrust Enterprise Security Platform</div>
+      <div class="footer-role">Academic Minor Project &ndash; Zero Trust Architecture for Enterprise Security</div>
+      <div class="footer-dev">Developer: <strong>Priti Shete</strong></div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/shetepriti80?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:shetepriti80@gmail.com">EMAIL</a>
+      <a href="https://x.com/ShetePriti80" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-note">This platform is a browser-based educational simulation built for an academic minor project. It does not represent a production enterprise identity or security system.</p>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/threats.js"></script>
+</body>
+</html>

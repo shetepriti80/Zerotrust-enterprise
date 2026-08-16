@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Assessment Results | ZeroTrust Enterprise Security Platform</title>
+<meta name="description" content="Dynamic Zero Trust security score, control status and recommendations generated from your simulated assessment.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.svg" alt="" class="brand-mark">
+      <span class="brand-text">
+        <span class="brand-title">ZERO TRUST</span>
+        <span class="brand-sub">Enterprise Security Platform</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="identity.html">IDENTITY</a></li>
+        <li><a href="architecture.html">ARCHITECTURE</a></li>
+        <li><a href="threats.html">THREATS</a></li>
+        <li><a href="results.html" class="active">RESULTS</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Generated from your session</div>
+      <h1 class="page-title">SECURITY ASSESSMENT <span class="accent">RESULTS</span></h1>
+      <p class="page-subtitle" id="resultsSubtitle">Run the identity, architecture and threat simulations to build your score.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="card score-panel">
+        <svg class="score-ring" viewBox="0 0 168 168" id="scoreRing" aria-hidden="true">
+          <circle cx="84" cy="84" r="72" fill="none" stroke="#161616" stroke-width="14"></circle>
+          <circle cx="84" cy="84" r="72" fill="none" stroke="#00e5ff" stroke-width="14"
+                  stroke-linecap="round" transform="rotate(-90 84 84)"
+                  id="scoreArc" stroke-dasharray="452" stroke-dashoffset="452"></circle>
+          <text x="84" y="80" text-anchor="middle" font-size="30" font-weight="700" id="scoreText">0%</text>
+          <text x="84" y="102" text-anchor="middle" font-size="10" fill="#8a9099" letter-spacing="2">ZT SCORE</text>
+        </svg>
+        <div class="score-copy">
+          <div class="score-label">ZERO TRUST SCORE</div>
+          <div class="score-verdict" id="scoreVerdict">Awaiting assessment data&hellip;</div>
+          <p class="text-muted" id="scoreDesc" style="max-width:440px; margin-top:8px; font-size:13.5px;">
+            Visit Identity, Architecture and Threats to generate a live score based on what you actually tested.
+          </p>
+          <div class="btn-row">
+            <a href="identity.html" class="btn btn-primary">RUN NEW ASSESSMENT</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="metrics-title">
+    <div class="container">
+      <h2 id="metrics-title" class="section-title">Control Breakdown</h2>
+      <p class="section-desc">Each control is scored from what you actually did on this platform, with a conservative baseline where a control has not yet been tested.</p>
+      <div class="grid grid-2">
+        <div class="card" id="metricsPanel"></div>
+        <div class="card">
+          <h3 style="margin-bottom:14px;">CONTROL SUMMARY</h3>
+          <div class="grid grid-3" style="gap:14px;">
+            <div>
+              <div class="badge" style="border-color:var(--success); color:var(--success); margin-bottom:8px;">PASSED</div>
+              <ul class="controls-list pass" id="passedList"></ul>
+            </div>
+            <div>
+              <div class="badge" style="border-color:var(--secondary); color:var(--secondary); margin-bottom:8px;">WARNINGS</div>
+              <ul class="controls-list warn" id="warnList"></ul>
+            </div>
+            <div>
+              <div class="badge" style="border-color:var(--danger); color:var(--danger); margin-bottom:8px;">FAILED</div>
+              <ul class="controls-list fail" id="failList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rec-title">
+    <div class="container">
+      <h2 id="rec-title" class="section-title">Recommendations</h2>
+      <div class="card">
+        <ul class="about-list" id="recommendationsList"></ul>
+      </div>
+      <div class="btn-row mt-md">
+        <a href="identity.html" class="btn btn-primary">RUN NEW ASSESSMENT</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">ZeroTrust Enterprise Security Platform</div>
+      <div class="footer-role">Academic Minor Project &ndash; Zero Trust Architecture for Enterprise Security</div>
+      <div class="footer-dev">Developer: <strong>Priti Shete</strong></div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/shetepriti80?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:shetepriti80@gmail.com">EMAIL</a>
+      <a href="https://x.com/ShetePriti80" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-note">This platform is a browser-based educational simulation built for an academic minor project. It does not represent a production enterprise identity or security system.</p>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/results.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZeroTrust Enterprise Security Platform</title>
+<meta name="description" content="A browser-based simulation of Zero Trust Architecture for enterprise security — identity verification, MFA, RBAC, device trust and micro-segmentation.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.svg" alt="" class="brand-mark">
+      <span class="brand-text">
+        <span class="brand-title">ZERO TRUST</span>
+        <span class="brand-sub">Enterprise Security Platform</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html" class="active">HOME</a></li>
+        <li><a href="identity.html">IDENTITY</a></li>
+        <li><a href="architecture.html">ARCHITECTURE</a></li>
+        <li><a href="threats.html">THREATS</a></li>
+        <li><a href="results.html">RESULTS</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Zero Trust Security Simulation</div>
+      <h1 class="page-title">ZERO TRUST<br><span class="accent">ENTERPRISE SECURITY PLATFORM</span></h1>
+      <p class="page-subtitle">"Never Trust. Always Verify."</p>
+      <p class="lede">
+        This platform demonstrates how Zero Trust security principles can be applied
+        across an enterprise environment — every identity, device and access request
+        is verified continuously, and trust is never assumed based on network location
+        or prior authentication alone.
+      </p>
+      <div class="btn-row">
+        <a href="identity.html" class="btn btn-primary">START SECURITY ASSESSMENT</a>
+        <a href="architecture.html" class="btn">LEARN ARCHITECTURE</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="status-title">
+    <div class="container">
+      <h2 id="status-title" class="section-title">Security Status Dashboard</h2>
+      <p class="section-desc">A live snapshot of the platform's Zero Trust posture across its core control pillars.</p>
+      <div class="grid grid-4">
+        <div class="status-card ok">
+          <span class="label">IDENTITY</span>
+          <span class="value"><span class="dot"></span>VERIFIED</span>
+        </div>
+        <div class="status-card ok">
+          <span class="label">DEVICE</span>
+          <span class="value"><span class="dot"></span>TRUSTED</span>
+        </div>
+        <div class="status-card ok">
+          <span class="label">NETWORK</span>
+          <span class="value"><span class="dot"></span>SEGMENTED</span>
+        </div>
+        <div class="status-card ok">
+          <span class="label">ACCESS</span>
+          <span class="value"><span class="dot"></span>CONTROLLED</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="activity-title">
+    <div class="container">
+      <h2 id="activity-title" class="section-title">Live Activity Feed</h2>
+      <p class="section-desc">Simulated Zero Trust decision engine events, streamed in real time.</p>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span></span><span></span><span></span>
+          <span class="terminal-title">zerotrust-decision-engine.log</span>
+        </div>
+        <div class="terminal-body" id="homeTerminalBody" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pillars-title">
+    <div class="container">
+      <h2 id="pillars-title" class="section-title">Core Pillars</h2>
+      <p class="section-desc">Every access decision on this platform is evaluated against these controls, every time.</p>
+      <div class="grid grid-4">
+        <div class="card">
+          <h3>IDENTITY VERIFICATION</h3>
+          <p>Every user proves who they are before anything is trusted.</p>
+        </div>
+        <div class="card">
+          <h3>MULTI-FACTOR AUTH</h3>
+          <p>A second verification factor is required for every session.</p>
+        </div>
+        <div class="card">
+          <h3>MICRO-SEGMENTATION</h3>
+          <p>Resources are isolated so a breach in one zone can't spread.</p>
+        </div>
+        <div class="card">
+          <h3>LEAST PRIVILEGE</h3>
+          <p>Access is scoped to exactly what a role requires, no more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">ZeroTrust Enterprise Security Platform</div>
+      <div class="footer-role">Academic Minor Project &ndash; Zero Trust Architecture for Enterprise Security</div>
+      <div class="footer-dev">Developer: <strong>Priti Shete</strong></div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/shetepriti80?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:shetepriti80@gmail.com">EMAIL</a>
+      <a href="https://x.com/ShetePriti80" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-note">This platform is a browser-based educational simulation built for an academic minor project. It does not represent a production enterprise identity or security system.</p>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+</body>
+</html>
