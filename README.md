@@ -6,6 +6,12 @@ A frontend-only, browser-based simulation of **Zero Trust Architecture for Enter
 
 ---
 
+## 🚀 Live Demo
+
+🌐 **[Visit ZeroTrust Enterprise Security](https://shetepriti80.github.io/Zerotrust-enterprise/)**
+
+---
+
 ## Project Overview
 
 Traditional perimeter-based security trusts anything already inside the network. Zero Trust removes that assumption: every user, device and request is verified continuously, no matter where it comes from. This platform simulates that model end-to-end in the browser so the underlying concepts can be explored and tested interactively.
